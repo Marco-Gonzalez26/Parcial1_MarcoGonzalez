@@ -1,0 +1,91 @@
+﻿@model Parcial1_MarcoGonzalez.Models.Alquiler
+@{
+    ViewData["Title"] = "Eliminar Alquiler";
+}
+
+<div class="container mx-auto px-4 py-8 max-w-4xl">
+    <div class="mb-8">
+        <a asp-action="Index" class="btn btn-ghost btn-sm">
+            &larr; Volver a la lista
+        </a>
+    </div>
+
+    <div class="card bg-base-100 shadow-xl border-2 border-error/20">
+        <div class="card-body">
+            <div class="flex items-center gap-4 mb-6">
+                <div class="bg-error/10 p-4 rounded-full">
+                    <span class="text-4xl text-error font-bold">!</span>
+                </div>
+                <div>
+                    <h2 class="card-title text-3xl font-bold text-error">Eliminar Alquiler</h2>
+                    <p class="text-base-content/70">Esta acción no se puede deshacer</p>
+                </div>
+            </div>
+
+            <div class="alert alert-warning mb-6">
+                <span><strong>¿Está seguro de que desea eliminar este alquiler?</strong> Esta acción es permanente y no podrá recuperar esta información.</span>
+            </div>
+
+            <div class="divider">Información del alquiler a eliminar</div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 bg-base-200 p-6 rounded-lg">
+                <div class="space-y-1">
+                    <label class="text-sm font-medium text-base-content/70">Cliente</label>
+                    <p class="text-lg font-semibold">@Model.cliente?.nombre @Model.cliente?.apellido</p>
+                </div>
+
+                <div class="space-y-1">
+                    <label class="text-sm font-medium text-base-content/70">Vehículo</label>
+                    <p class="text-lg font-semibold">@Model.vehiculo?.marca @Model.vehiculo?.modelo</p>
+                </div>
+
+                <div class="space-y-1">
+                    <label class="text-sm font-medium text-base-content/70">@Html.DisplayNameFor(model => model.fecha_inicio)</label>
+                    <p class="text-lg font-semibold">@Model.fecha_inicio.ToString("dd/MM/yyyy HH:mm")</p>
+                </div>
+
+                <div class="space-y-1">
+                    <label class="text-sm font-medium text-base-content/70">@Html.DisplayNameFor(model => model.fecha_fin)</label>
+                    <p class="text-lg font-semibold">@Model.fecha_fin.ToString("dd/MM/yyyy HH:mm")</p>
+                </div>
+
+                <div class="space-y-1">
+                    <label class="text-sm font-medium text-base-content/70">@Html.DisplayNameFor(model => model.costo_total)</label>
+                    <p class="text-lg font-semibold">$@Model.costo_total</p>
+                </div>
+
+                <div class="space-y-1">
+                    <label class="text-sm font-medium text-base-content/70">@Html.DisplayNameFor(model => model.estado)</label>
+                    <div>
+                        @if (Model.estado == Parcial1_MarcoGonzalez.Models.EstadoAlquiler.Activo)
+                        {
+                            <div class="badge badge-success badge-lg">Activo</div>
+                        }
+                        else if (Model.estado == Parcial1_MarcoGonzalez.Models.EstadoAlquiler.Finalizado)
+                        {
+                            <div class="badge badge-info badge-lg">Finalizado</div>
+                        }
+                        else
+                        {
+                            <div class="badge badge-error badge-lg">Cancelado</div>
+                        }
+                    </div>
+                </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <form asp-action="Delete" method="post">
+                <input type="hidden" asp-for="alquiler_id" />
+                <div class="card-actions justify-end gap-3">
+                    <a asp-action="Index" class="btn btn-ghost">
+                        Cancelar
+                    </a>
+                    <button type="submit" class="btn btn-error">
+                        Confirmar Eliminación
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

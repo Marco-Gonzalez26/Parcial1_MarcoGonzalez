@@ -1,0 +1,108 @@
+﻿@model IEnumerable<Parcial1_MarcoGonzalez.Models.Vehiculo>
+@{
+    ViewData["Title"] = "Vehículos";
+}
+
+<div class="container mx-auto px-4 py-8">
+    <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4">
+        <div>
+            <h1 class="text-4xl font-bold mb-2">Gestión de Vehículos</h1>
+            <p class="text-base-content/70">Administra toda la flota de vehículos disponibles</p>
+        </div>
+        <a asp-action="Create" class="btn btn-primary">
+            Registrar Vehículo
+        </a>
+    </div>
+
+    @if (Model != null && Model.Any())
+    {
+        <div class="card bg-base-100 shadow-xl">
+            <div class="card-body p-0">
+                <div class="overflow-x-auto">
+                    <table class="table table-zebra">
+                        <thead class="bg-base-200">
+                            <tr>
+                                <th class="text-sm font-semibold">
+                                    @Html.DisplayNameFor(model => model.marca)
+                                </th>
+                                <th class="text-sm font-semibold">
+                                    @Html.DisplayNameFor(model => model.modelo)
+                                </th>
+                                <th class="text-sm font-semibold">
+                                    @Html.DisplayNameFor(model => model.año)
+                                </th>
+                                <th class="text-sm font-semibold">
+                                    @Html.DisplayNameFor(model => model.precio_por_dia)
+                                </th>
+                                <th class="text-sm font-semibold">
+                                    @Html.DisplayNameFor(model => model.disponible)
+                                </th>
+                                <th class="text-sm font-semibold text-center">Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model)
+                            {
+                                <tr class="hover">
+                                    <td class="font-medium">
+                                        @Html.DisplayFor(modelItem => item.marca)
+                                    </td>
+                                    <td class="font-medium">
+                                        @Html.DisplayFor(modelItem => item.modelo)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.año)
+                                    </td>
+                                    <td class="font-semibold">
+                                        $@item.precio_por_dia
+                                    </td>
+                                    <td>
+                                        @if (item.disponible)
+                                        {
+                                            <div class="badge badge-success"> Disponible</div>
+                                        }
+                                        else
+                                        {
+                                            <div class="badge badge-error"> No Disponible</div>
+                                        }
+                                    </td>
+                                    <td>
+                                        <div class="flex justify-center gap-2">
+                                            <a asp-action="Details" asp-route-id="@item.vehiculo_id" class="btn btn-ghost btn-sm" title="Ver detalles">
+                                                Detalles
+                                            </a>
+                                            <a asp-action="Edit" asp-route-id="@item.vehiculo_id" class="btn btn-ghost btn-sm" title="Editar">
+                                                Editar
+                                            </a>
+                                            <a asp-action="Delete" asp-route-id="@item.vehiculo_id" class="btn btn-ghost btn-sm text-error hover:bg-error hover:text-error-content" title="Eliminar">
+                                                Eliminar
+                                            </a>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="flex justify-between items-center mt-6">
+            <div class="text-sm text-base-content/70">
+                Total de vehículos: <span class="font-semibold">@Model.Count()</span>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="card bg-base-100 shadow-xl">
+            <div class="card-body items-center text-center py-16">
+                <h3 class="text-2xl font-bold mb-2">No hay vehículos registrados</h3>
+                <p class="text-base-content/70 mb-6">Comienza agregando el primer vehículo a tu flota</p>
+                <a asp-action="Create" class="btn btn-primary">
+                     Registrar Primer Vehículo
+                </a>
+            </div>
+        </div>
+    }
+</div>

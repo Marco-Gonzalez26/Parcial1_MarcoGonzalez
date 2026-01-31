@@ -1,0 +1,75 @@
+﻿@model Parcial1_MarcoGonzalez.Models.Cliente
+@{
+    ViewData["Title"] = "Detalles del Cliente";
+}
+
+<div class="container mx-auto px-4 py-8 max-w-4xl">
+    <div class="mb-8">
+        <a asp-action="Index" class="btn btn-ghost btn-sm gap-2">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+            </svg>
+            Volver a la lista
+        </a>
+    </div>
+
+    <div class="card bg-base-100 shadow-xl">
+        <div class="card-body">
+            <div class="flex items-center gap-4 mb-6">
+                <div class="avatar placeholder">
+                    <div class="bg-primary text-primary-content rounded-full w-16">
+                        <span class="text-2xl font-bold">@Model.nombre?.Substring(0, 1)@Model.apellido?.Substring(0, 1)</span>
+                    </div>
+                </div>
+                <div>
+                    <h2 class="card-title text-3xl font-bold">@Model.nombre @Model.apellido</h2>
+                    <p class="text-base-content/70">Información del cliente</p>
+                </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="space-y-1">
+                    <dt class="text-sm font-medium text-base-content/70">@Html.DisplayNameFor(model => model.nombre)</dt>
+                    <dd class="text-lg font-semibold">@Html.DisplayFor(model => model.nombre)</dd>
+                </div>
+
+                <div class="space-y-1">
+                    <dt class="text-sm font-medium text-base-content/70">@Html.DisplayNameFor(model => model.apellido)</dt>
+                    <dd class="text-lg font-semibold">@Html.DisplayFor(model => model.apellido)</dd>
+                </div>
+
+                <div class="space-y-1">
+                    <dt class="text-sm font-medium text-base-content/70">@Html.DisplayNameFor(model => model.licencia)</dt>
+                    <dd>
+                        <div class="badge badge-primary badge-lg">@Html.DisplayFor(model => model.licencia)</div>
+                    </dd>
+                </div>
+
+                <div class="space-y-1">
+                    <dt class="text-sm font-medium text-base-content/70">@Html.DisplayNameFor(model => model.telefono)</dt>
+                    <dd class="text-lg font-semibold flex items-center gap-2">
+
+                        @Html.DisplayFor(model => model.telefono)
+                    </dd>
+                </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="card-actions justify-end gap-3">
+                <a asp-action="Edit" asp-route-id="@Model?.cliente_id" class="btn btn-primary gap-2">
+
+                    Editar Cliente
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="mt-8">
+        <div class="alert alert-info">
+            <span>Para modificar la información de este cliente, utilice el botón "Editar Cliente"</span>
+        </div>
+    </div>
+</div>

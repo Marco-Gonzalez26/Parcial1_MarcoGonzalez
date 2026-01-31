@@ -1,0 +1,95 @@
+﻿@model Parcial1_MarcoGonzalez.Models.Vehiculo
+@{
+    ViewData["Title"] = "Editar Vehículo";
+}
+
+<div class="container mx-auto px-4 py-8 max-w-4xl">
+    <div class="mb-8">
+        <a asp-action="Index" class="btn btn-ghost btn-sm">
+             Volver a la lista
+        </a>
+    </div>
+
+    <div class="card bg-base-100 shadow-xl">
+        <div class="card-body">
+            <h2 class="card-title text-3xl font-bold mb-2">Editar Vehículo</h2>
+            <p class="text-base-content/70 mb-6">Modifique los datos del vehículo según sea necesario</p>
+
+            <div asp-validation-summary="ModelOnly" class="alert alert-error mb-6" role="alert">
+                <span> Por favor corrije los errores antes de continuar</span>
+            </div>
+
+            <form asp-action="Edit" method="post" class="space-y-6">
+                <input type="hidden" asp-for="vehiculo_id" />
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="form-control w-full">
+                        <label asp-for="marca" class="label">
+                            <span class="label-text font-semibold">Marca del Vehículo</span>
+                        </label>
+                        <input asp-for="marca" type="text" placeholder="Ej: Toyota, Chevrolet, Ford" class="input input-bordered w-full" />
+                        <label class="label">
+                            <span asp-validation-for="marca" class="label-text-alt text-error"></span>
+                        </label>
+                    </div>
+
+                    <div class="form-control w-full">
+                        <label asp-for="modelo" class="label">
+                            <span class="label-text font-semibold">Modelo del Vehículo</span>
+                        </label>
+                        <input asp-for="modelo" type="text" placeholder="Ej: Corolla, Aveo, Mustang" class="input input-bordered w-full" />
+                        <label class="label">
+                            <span asp-validation-for="modelo" class="label-text-alt text-error"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="form-control w-full">
+                        <label asp-for="año" class="label">
+                            <span class="label-text font-semibold">Año del Vehículo</span>
+                        </label>
+                        <input asp-for="año" type="number" placeholder="Ej: 2024" class="input input-bordered w-full" />
+                        <label class="label">
+                            <span asp-validation-for="año" class="label-text-alt text-error"></span>
+                        </label>
+                    </div>
+
+                    <div class="form-control w-full">
+                        <label asp-for="precio_por_dia" class="label">
+                            <span class="label-text font-semibold">Precio por Día</span>
+                        </label>
+                        <input asp-for="precio_por_dia" type="number" step="0.01" placeholder="Ej: 50.00" class="input input-bordered w-full" />
+                        <label class="label">
+                            <span asp-validation-for="precio_por_dia" class="label-text-alt text-error"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-control">
+                    <label class="label cursor-pointer justify-start gap-4">
+                        <input asp-for="disponible" type="checkbox" class="checkbox checkbox-primary" />
+                        <span class="label-text font-semibold">@Html.DisplayNameFor(model => model.disponible)</span>
+                    </label>
+                </div>
+
+                <div class="divider"></div>
+
+                <div class="card-actions justify-end gap-3">
+                    <a asp-action="Index" class="btn btn-ghost">
+                        Cancelar
+                    </a>
+                    <button type="submit" class="btn btn-primary">
+                        Guardar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

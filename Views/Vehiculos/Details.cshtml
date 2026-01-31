@@ -1,0 +1,78 @@
+﻿@model Parcial1_MarcoGonzalez.Models.Vehiculo
+@{
+    ViewData["Title"] = "Detalles del Vehículo";
+}
+
+<div class="container mx-auto px-4 py-8 max-w-4xl">
+    <div class="mb-8">
+        <a asp-action="Index" class="btn btn-ghost btn-sm">
+             Volver a la lista
+        </a>
+    </div>
+
+    <div class="card bg-base-100 shadow-xl">
+        <div class="card-body">
+            <div class="flex items-center gap-4 mb-6">
+                <div>
+                    <h2 class="card-title text-3xl font-bold">@Model.marca @Model.modelo</h2>
+                    <p class="text-base-content/70">Información del vehículo</p>
+                </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="space-y-1">
+                    <label class="text-sm font-medium text-base-content/70">@Html.DisplayNameFor(model => model.marca)</label>
+                    <p class="text-lg font-semibold">@Html.DisplayFor(model => model.marca)</p>
+                </div>
+
+                <div class="space-y-1">
+                    <label class="text-sm font-medium text-base-content/70">@Html.DisplayNameFor(model => model.modelo)</label>
+                    <p class="text-lg font-semibold">@Html.DisplayFor(model => model.modelo)</p>
+                </div>
+
+                <div class="space-y-1">
+                    <label class="text-sm font-medium text-base-content/70">@Html.DisplayNameFor(model => model.año)</label>
+                    <p class="text-lg font-semibold">@Html.DisplayFor(model => model.año)</p>
+                </div>
+
+                <div class="space-y-1">
+                    <label class="text-sm font-medium text-base-content/70">@Html.DisplayNameFor(model => model.precio_por_dia)</label>
+                    <p class="text-lg font-semibold">$@Model.precio_por_dia / día</p>
+                </div>
+
+                <div class="space-y-1">
+                    <label class="text-sm font-medium text-base-content/70">@Html.DisplayNameFor(model => model.disponible)</label>
+                    <div>
+                        @if (Model.disponible)
+                        {
+                            <div class="badge badge-success badge-lg">✓ Disponible</div>
+                        }
+                        else
+                        {
+                            <div class="badge badge-error badge-lg">✗ No Disponible</div>
+                        }
+                    </div>
+                </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="card-actions justify-end gap-3">
+                <a asp-action="Index" class="btn btn-ghost">
+                    Ver Todos
+                </a>
+                <a asp-action="Edit" asp-route-id="@Model?.vehiculo_id" class="btn btn-primary">
+                    Editar Vehículo
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="mt-8">
+        <div class="alert alert-info">
+            <span> Para modificar la información de este vehículo, utilice el botón "Editar Vehículo"</span>
+        </div>
+    </div>
+</div>

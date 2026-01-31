@@ -1,0 +1,93 @@
+﻿@{
+    ViewData["Title"] = "Inicio";
+}
+
+<div class="hero min-h-screen bg-base-200">
+    <div class="hero-content flex-col lg:flex-row-reverse">
+
+        <div>
+            <h1 class="text-5xl font-bold">Bienvenido a RentACarEcuador</h1>
+            <p class="py-6 text-lg">
+                Tu solución completa para gestionar el alquiler de vehículos.
+                Administra tu flota, clientes y alquileres de manera eficiente y profesional.
+            </p>
+            <div class="flex gap-4">
+                <a asp-controller="Alquileres" asp-action="Create" class="btn btn-primary btn-lg">
+                    Crear Alquiler
+                </a>
+                <a asp-controller="Vehiculos" asp-action="Index" class="btn btn-outline btn-lg">
+                    Ver Vehículos
+                </a>
+            </div>
+        </div>
+   
+        <img src="https://images.unsplash.com/photo-1542282088-fe8426682b8f?q=80&w=387&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3Dfit=crop"
+             class="max-w-sm rounded-lg shadow-2xl shadow-blue"
+             alt="Camioneta moderno" />
+    </div>
+</div>
+
+
+<div class="py-16 bg-base-100 rounded">
+    <div class="container mx-auto px-4">
+        <h2 class="text-4xl font-bold text-center mb-12">¿Por qué elegirnos?</h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+
+            <div class="card bg-base-200 shadow-xl">
+                <div class="card-body items-center text-center">
+
+                    <h3 class="card-title">Rápido y Eficiente</h3>
+                    <p>Procesa alquileres en segundos. Interfaz intuitiva y fácil de usar.</p>
+                </div>
+            </div>
+
+            <div class="card bg-base-200 shadow-xl">
+                <div class="card-body items-center text-center">
+
+                    <h3 class="card-title">Seguro y Confiable</h3>
+                    <p>Toda tu información protegida con las mejores prácticas de seguridad.</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+<div class="stats stats-vertical lg:stats-horizontal shadow w-full bg-base-100 my-16">
+    <div class="stat">
+        <div class="stat-title">Vehículos Disponibles</div>
+        <div class="stat-value text-primary">25+</div>
+        <div class="stat-desc">Diferentes modelos y marcas</div>
+    </div>
+
+    <div class="stat">
+
+        <div class="stat-title">Clientes Satisfechos</div>
+        <div class="stat-value text-secondary">500+</div>
+
+    </div>
+
+    <div class="stat">
+
+        <div class="stat-title">Alquileres Completados</div>
+        <div class="stat-value text-accent">600+</div>
+
+    </div>
+</div>
+
+<div class="hero bg-base-200 py-16">
+    <div class="hero-content text-center">
+        <div class="max-w-md">
+            <h2 class="text-3xl font-bold mb-4">¿Listo para empezar?</h2>
+            <p class="mb-6">
+                Gestiona tu negocio de alquiler de vehículos de manera profesional.
+                Comienza hoy mismo y descubre todas las funcionalidades.
+            </p>
+            <a asp-controller="Alquileres" asp-action="Create" class="btn btn-primary btn-wide">
+                Crear Nuevo Alquiler
+            </a>
+        </div>
+    </div>
+</div>

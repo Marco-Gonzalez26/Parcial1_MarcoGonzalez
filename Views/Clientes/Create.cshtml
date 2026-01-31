@@ -1,0 +1,90 @@
+﻿@model Parcial1_MarcoGonzalez.Models.Cliente
+@{
+    ViewData["Title"] = "Registrar Cliente";
+}
+
+<div class="container mx-auto px-4 py-8 max-w-3xl">
+    <div class="mb-8">
+        <a asp-action="Index" class="btn btn-ghost btn-sm gap-2">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+            </svg>
+            Volver a la lista
+        </a>
+    </div>
+
+    <div class="card bg-base-100 shadow-xl">
+        <div class="card-body">
+            <h2 class="card-title text-3xl font-bold mb-2">Registrar Nuevo Cliente</h2>
+            <p class="text-base-content/70 mb-6">Complete los datos del cliente para registrarlo en el sistema</p>
+
+            <div asp-validation-summary="ModelOnly" class="alert alert-error mb-6" role="alert">
+                <span>Por favor corrija los errores antes de continuar</span>
+            </div>
+
+            <form asp-action="Create" method="post" class="space-y-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="form-control w-full">
+                        <label asp-for="nombre" class="label">
+                            <span class="label-text font-semibold">Nombre del Cliente</span>
+                        </label>
+                        <input asp-for="nombre" type="text" placeholder="Ingrese el nombre" class="input input-bordered w-full" />
+                        <label class="label">
+                            <span asp-validation-for="nombre" class="label-text-alt text-error"></span>
+                        </label>
+                    </div>
+
+                    <div class="form-control w-full">
+                        <label asp-for="apellido" class="label">
+                            <span class="label-text font-semibold">Apellido del Cliente</span>
+                        </label>
+                        <input asp-for="apellido" type="text" placeholder="Ingrese el apellido" class="input input-bordered w-full" />
+                        <label class="label">
+                            <span asp-validation-for="apellido" class="label-text-alt text-error"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="form-control w-full">
+                        <label asp-for="licencia" class="label">
+                            <span class="label-text font-semibold">Número de Licencia</span>
+                        </label>
+                        <input asp-for="licencia" type="text" placeholder="Ej: ABC123456" class="input input-bordered w-full" />
+                        <label class="label">
+                            <span asp-validation-for="licencia" class="label-text-alt text-error"></span>
+                        </label>
+                    </div>
+
+                    <div class="form-control w-full">
+                        <label asp-for="telefono" class="label">
+                            <span class="label-text font-semibold">Teléfono de Contacto</span>
+                        </label>
+                        <input asp-for="telefono" type="tel" placeholder="Ej: +593 987654321" class="input input-bordered w-full" />
+                        <label class="label">
+                            <span asp-validation-for="telefono" class="label-text-alt text-error"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="divider"></div>
+
+                <div class="card-actions justify-end gap-3">
+                    <a asp-action="Index" class="btn btn-ghost">
+                        Cancelar
+                    </a>
+                    <button type="submit" class="btn btn-primary gap-2">
+
+                        Registrar Cliente
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

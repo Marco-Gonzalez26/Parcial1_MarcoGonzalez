@@ -1,0 +1,117 @@
+﻿@model Parcial1_MarcoGonzalez.Models.Alquiler
+@{
+    ViewData["Title"] = "Detalles del Alquiler";
+}
+
+<div class="container mx-auto px-4 py-8 max-w-4xl">
+    <div class="mb-8">
+        <a asp-action="Index" class="btn btn-ghost btn-sm">
+            &larr; Volver a la lista
+        </a>
+    </div>
+
+    <div class="card bg-base-100 shadow-xl">
+        <div class="card-body">
+            <div class="mb-6">
+                <h2 class="card-title text-3xl font-bold">Detalles del Alquiler</h2>
+                <p class="text-base-content/70">Información completa del registro de alquiler</p>
+            </div>
+
+            <div class="divider">Información del Cliente</div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                <div class="space-y-1">
+                    <label class="text-sm font-medium text-base-content/70">Cliente</label>
+                    <p class="text-lg font-semibold">@Model.cliente?.nombre @Model.cliente?.apellido</p>
+                </div>
+
+                <div class="space-y-1">
+                    <label class="text-sm font-medium text-base-content/70">Licencia</label>
+                    <p class="text-lg font-semibold">
+                        <span class="badge badge-primary badge-lg">@Model.cliente?.licencia</span>
+                    </p>
+                </div>
+
+                <div class="space-y-1">
+                    <label class="text-sm font-medium text-base-content/70">Teléfono</label>
+                    <p class="text-lg font-semibold">@Model.cliente?.telefono</p>
+                </div>
+            </div>
+
+            <div class="divider">Información del Vehículo</div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                <div class="space-y-1">
+                    <label class="text-sm font-medium text-base-content/70">Vehículo</label>
+                    <p class="text-lg font-semibold">@Model.vehiculo?.marca @Model.vehiculo?.modelo</p>
+                </div>
+
+                <div class="space-y-1">
+                    <label class="text-sm font-medium text-base-content/70">Año</label>
+                    <p class="text-lg font-semibold">@Model.vehiculo?.año</p>
+                </div>
+
+                <div class="space-y-1">
+                    <label class="text-sm font-medium text-base-content/70">Precio por Día</label>
+                    <p class="text-lg font-semibold">$@Model.vehiculo?.precio_por_dia</p>
+                </div>
+            </div>
+
+            <div class="divider">Detalles del Alquiler</div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="space-y-1">
+                    <label class="text-sm font-medium text-base-content/70">@Html.DisplayNameFor(model => model.fecha_inicio)</label>
+                    <p class="text-lg font-semibold">@Model.fecha_inicio.ToString("dd/MM/yyyy HH:mm")</p>
+                </div>
+
+                <div class="space-y-1">
+                    <label class="text-sm font-medium text-base-content/70">@Html.DisplayNameFor(model => model.fecha_fin)</label>
+                    <p class="text-lg font-semibold">@Model.fecha_fin.ToString("dd/MM/yyyy HH:mm")</p>
+                </div>
+
+                <div class="space-y-1">
+                    <label class="text-sm font-medium text-base-content/70">Duración</label>
+                    <p class="text-lg font-semibold">@((Model.fecha_fin - Model.fecha_inicio).Days) días</p>
+                </div>
+
+                <div class="space-y-1">
+                    <label class="text-sm font-medium text-base-content/70">@Html.DisplayNameFor(model => model.costo_total)</label>
+                    <p class="text-2xl font-bold text-primary">$@Model.costo_total</p>
+                </div>
+
+                <div class="space-y-1">
+                    <label class="text-sm font-medium text-base-content/70">@Html.DisplayNameFor(model => model.estado)</label>
+                    <div>
+                        @if (Model.estado == Parcial1_MarcoGonzalez.Models.EstadoAlquiler.Activo)
+                        {
+                            <div class="badge badge-success badge-lg">Activo</div>
+                        }
+                        else if (Model.estado == Parcial1_MarcoGonzalez.Models.EstadoAlquiler.Finalizado)
+                        {
+                            <div class="badge badge-info badge-lg">Finalizado</div>
+                        }
+                        else
+                        {
+                            <div class="badge badge-error badge-lg">Cancelado</div>
+                        }
+                    </div>
+                </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="card-actions justify-end gap-3">
+                <a asp-action="Edit" asp-route-id="@Model?.alquiler_id" class="btn btn-primary">
+                    Editar Alquiler
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="mt-8">
+        <div class="alert alert-info">
+            <span>Para modificar la información de este alquiler, utilice el botón "Editar Alquiler"</span>
+        </div>
+    </div>
+</div>

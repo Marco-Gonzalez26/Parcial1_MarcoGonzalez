@@ -1,0 +1,74 @@
+﻿<!DOCTYPE html>
+<html lang="es" data-theme="winter">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Sistema de Alquiler de Vehículos</title>
+
+    
+    
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@4.12.14/dist/full.min.css" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.tailwindcss.com"></script>
+
+   
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body class="bg-base-200">
+ 
+    <header>
+        <div class="navbar bg-base-100 shadow-lg">
+            <div class="navbar-start">
+             
+                <div class="dropdown">
+                    <div tabindex="0" role="button" class="btn btn-ghost lg:hidden">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h8m-8 6h16" />
+                        </svg>
+                    </div>
+                    <ul tabindex="0" class="menu menu-sm dropdown-content mt-3 z-[1] p-2 shadow bg-base-100 rounded-box w-52">
+                        <li><a asp-area="" asp-controller="Home" asp-action="Index">Inicio</a></li>
+                        <li><a asp-area="" asp-controller="Vehiculos" asp-action="Index">Vehículos</a></li>
+                        <li><a asp-area="" asp-controller="Clientes" asp-action="Index">Clientes</a></li>
+                        <li><a asp-area="" asp-controller="Alquileres" asp-action="Index">Alquileres</a></li>
+                    </ul>
+                </div>
+                <a class="btn btn-ghost text-xl" asp-area="" asp-controller="Home" asp-action="Index">
+                    RentACarEcuador
+                </a>
+            </div>
+
+           
+            <div class="navbar-center hidden lg:flex">
+                <ul class="menu menu-horizontal px-1">
+                    <li><a asp-area="" asp-controller="Home" asp-action="Index">Inicio</a></li>
+                    <li><a asp-area="" asp-controller="Vehiculos" asp-action="Index">Vehículos</a></li>
+                    <li><a asp-area="" asp-controller="Clientes" asp-action="Index">Clientes</a></li>
+                    <li><a asp-area="" asp-controller="Alquileres" asp-action="Index">Alquileres</a></li>
+                </ul>
+            </div>
+
+         
+        </div>
+    </header>
+
+ 
+    <main class="container mx-auto px-4 py-8">
+        @RenderBody()
+    </main>
+
+
+    <footer class="footer footer-center p-10 bg-base-100 text-base-content mt-16">
+
+            <p class="font-bold">
+                Sistema de Alquiler de Vehículos <br />
+                Desarrollado por Marco González para el Primer Parcial del Sexto Semestre de la Materia de Aplicaciones Web
+            </p>
+      
+    </footer>
+
+
+
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

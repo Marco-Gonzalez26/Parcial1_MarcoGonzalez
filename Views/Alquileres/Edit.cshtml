@@ -1,0 +1,151 @@
+﻿@model Parcial1_MarcoGonzalez.Models.Alquiler
+@{
+    ViewData["Title"] = "Editar Alquiler";
+}
+
+<div class="container mx-auto px-4 py-8 max-w-4xl">
+    <div class="mb-8">
+        <a asp-action="Index" class="btn btn-ghost btn-sm">
+            &larr; Volver a la lista
+        </a>
+    </div>
+
+    <div class="card bg-base-100 shadow-xl">
+        <div class="card-body">
+            <h2 class="card-title text-3xl font-bold mb-2">Editar Alquiler</h2>
+            <p class="text-base-content/70 mb-6">Modifique los datos del alquiler según sea necesario</p>
+
+            <div asp-validation-summary="ModelOnly" class="alert alert-error mb-6" role="alert">
+                <span>Por favor corrija los errores antes de continuar</span>
+            </div>
+
+            <form asp-action="Edit" method="post" class="space-y-6">
+                <input type="hidden" asp-for="alquiler_id" />
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="form-control w-full">
+                        <label asp-for="cliente_id" class="label">
+                            <span class="label-text font-semibold">Cliente</span>
+                        </label>
+                        <select asp-for="cliente_id" class="select select-bordered w-full" asp-items="ViewBag.cliente_id">
+                            <option value="">Seleccione un cliente</option>
+                        </select>
+                        <label class="label">
+                            <span asp-validation-for="cliente_id" class="label-text-alt text-error"></span>
+                        </label>
+                    </div>
+
+                    <div class="form-control w-full">
+                        <label asp-for="vehiculo_id" class="label">
+                            <span class="label-text font-semibold">Vehículo</span>
+                        </label>
+                        <select asp-for="vehiculo_id" class="select select-bordered w-full" id="vehiculo_id">
+                            <option value="">Seleccione un vehículo</option>
+                            @foreach (var vehiculo in ViewBag.Vehicles)
+                            {
+                                <option value="@vehiculo.vehiculo_id" data-precio="@vehiculo.precio_por_dia">
+                                    @vehiculo.marca @vehiculo.modelo - $@vehiculo.precio_por_dia/día
+                                </option>
+                            }
+                        </select>
+                        <label class="label">
+                            <span asp-validation-for="vehiculo_id" class="label-text-alt text-error"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="form-control w-full">
+                        <label asp-for="fecha_inicio" class="label">
+                            <span class="label-text font-semibold">Fecha de Inicio</span>
+                        </label>
+                        <input asp-for="fecha_inicio" type="datetime-local" class="input input-bordered w-full" />
+                        <label class="label">
+                            <span asp-validation-for="fecha_inicio" class="label-text-alt text-error"></span>
+                        </label>
+                    </div>
+
+                    <div class="form-control w-full">
+                        <label asp-for="fecha_fin" class="label">
+                            <span class="label-text font-semibold">Fecha de Fin</span>
+                        </label>
+                        <input asp-for="fecha_fin" type="datetime-local" class="input input-bordered w-full" />
+                        <label class="label">
+                            <span asp-validation-for="fecha_fin" class="label-text-alt text-error"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="form-control w-full">
+                        <label asp-for="costo_total" class="label">
+                            <span class="label-text font-semibold">Costo Total</span>
+                        </label>
+                        <input asp-for="costo_total" type="number" step="0.01" placeholder="0.00" class="input input-bordered w-full" />
+                        <label class="label">
+                            <span asp-validation-for="costo_total" class="label-text-alt text-error"></span>
+                        </label>
+                    </div>
+
+                    <div class="form-control w-full">
+                        <label asp-for="estado" class="label">
+                            <span class="label-text font-semibold">Estado del Alquiler</span>
+                        </label>
+                        <select asp-for="estado" class="select select-bordered w-full" asp-items="Html.GetEnumSelectList<Parcial1_MarcoGonzalez.Models.EstadoAlquiler>()">
+                            <option value="">Seleccione un estado</option>
+                        </select>
+                        <label class="label">
+                            <span asp-validation-for="estado" class="label-text-alt text-error"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="divider"></div>
+
+                <div class="card-actions justify-end gap-3">
+                    <a asp-action="Index" class="btn btn-ghost">
+                        Cancelar
+                    </a>
+                    <button type="submit" class="btn btn-primary">
+                        Guardar Cambios
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+        const $ = (selector) => document.querySelector(selector);
+        const $id = (id) => document.getElementById(id);
+
+        const vehicleSelect = $id('vehiculo_id');
+        const startDate = $id('fecha_inicio');
+        const endDate = $id('fecha_fin');
+        const totalCost = $id('costo_total');
+
+        function calcTotalCost() {
+            const selectedOption = vehicleSelect.options[vehicleSelect.selectedIndex];
+            const pricePerDay = parseFloat(selectedOption.getAttribute('data-precio')) || 0;
+            const start = new Date(startDate.value);
+            const end = new Date(endDate.value);
+            if (start && end && end > start) {
+                const diffTime = Math.abs(end - start);
+                const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+                const total = diffDays * pricePerDay;
+                totalCost.value = total.toFixed(2);
+            } else {
+                totalCost.value = "0.00";
+            }
+
+        }
+        vehicleSelect.addEventListener('change', calcTotalCost);
+        startDate.addEventListener('change', calcTotalCost);
+        endDate.addEventListener('change', calcTotalCost);
+        });
+    </script>
+}
